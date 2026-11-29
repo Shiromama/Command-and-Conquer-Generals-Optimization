@@ -8,30 +8,37 @@ EA has not endorsed and does not support this product.
 This repository is a curated catalog of patches for the Zero Hour engine, based on the
 [TheSuperHackers/GeneralsGameCode](https://github.com/TheSuperHackers/GeneralsGameCode) fork of
 EA's released engine source. Each entry records what the patch changes, the game variant it was
-verified against, whether it ships in the current package, and where the evidence lives. The
+verified against, which delivery channel it belongs to, and where the evidence lives. The
 catalog is deliberately conservative: a patch tested only on stock data is not labelled
 mod-compatible, and a source experiment is not labelled a package feature.
 
-The current package is a **singleplayer alpha**. Multiplayer, replays, existing saves, and
-community mods other than ShockWave remain uncertified.
+The current general patcher is a **singleplayer alpha**. Multiplayer, replays, existing saves,
+and community mods other than ShockWave remain uncertified.
 
-**Current package:** `v0.1.0-alpha.2` · Windows · unsigned · system Direct3D 8.
-[Download the patcher ZIP](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/download/v0.1.0-alpha.2/zh-patcher-0.1.0-alpha.2.zip)
+**Current general patcher:** `v0.1.0-alpha.2` · Windows · unsigned · system Direct3D 8.
+
+[**Download the general patcher (ZIP, 21.6 MB)**](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/download/v0.1.0-alpha.2/zh-patcher-0.1.0-alpha.2.zip)
 · [Release notes and checksum](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/tag/v0.1.0-alpha.2)
 · [Build from source](engine/README.md)
 
-> **Start here:** stock Zero Hour 1.04 or ShockWave 1.201 → use the alpha.2 patcher.
+> **Start here:** stock Zero Hour 1.04 or ShockWave 1.201 → use the general alpha.2 patcher.
+> Operation Firestorm Beta 02 → the general engine installs, but the AI fix is a separate
+> mod-specific overlay until its patcher ships.
 > Any other mod, multiplayer, or replay → read [Compatibility](#compatibility-at-a-glance) first.
 
 ## Compatibility at a glance
 
-| Game variant | What this repository provides | Status |
-|---|---|---|
-| **Stock Zero Hour 1.04** | Alpha.2 engine, patcher, and mod overlay | **Verified (SP)** |
-| **ShockWave 1.201** | The same package on the data-only mod; known `.gib` archive handling | **Verified (SP)** |
-| **Operation Firestorm Beta 02** | Engine package; separate AI side-normalization overlay | **Partial** |
-| **Other data-only mods** | Engine may load; patcher can import prepared mod data | **Untested** |
-| **Multiplayer, replays, old saves** | — | **Not supported** |
+| Game variant | General performance patcher | Mod-specific patcher | Status |
+|---|---|---|---|
+| **Stock Zero Hour 1.04** | Alpha.2 | Not needed | **Verified (SP)** |
+| **ShockWave 1.201** | Alpha.2; known `.gib` archive handling | Not needed | **Verified (SP)** |
+| **Operation Firestorm Beta 02** | Alpha.2 engine installs | OFS compatibility patcher planned; manual overlay now | **Partial** |
+| **Other data-only mods** | May load; untested | None yet | **Untested** |
+| **Multiplayer, replays, old saves** | Not supported | — | **Not supported** |
+
+**General performance patcher** = the mod-agnostic `zh-patcher` package. **Mod-specific
+patcher** = a separate, fingerprint-gated package for one exact mod version; it is not merged
+into the general patcher.
 
 **Verified (SP)** = install, restore, and singleplayer startup were verified on that variant.
 It is not a gameplay, multiplayer, or replay certification. **Partial** = some pieces are
@@ -45,36 +52,66 @@ verified, but no usable package exists. **Untested** = no compatibility claim.
   `Generals.exe` and `game.dat` match stock 1.04 because ShockWave is data-only; the patcher
   materializes its known `.gib` archives as `.big`.
   [ShockWave inventory](docs/game-inventory-shockwave.md)
-- **Operation Firestorm Beta 02:** the alpha.2 engine installs, but the base AI stalls until
-  the faction sides are normalized. GLA, China, and America base AIs were verified live with
-  the overlay; the standalone fingerprint-gated patcher is not packaged. The main patcher stays
-  mod-agnostic.
+- **Operation Firestorm Beta 02:** the general alpha.2 engine installs, but the base AI stalls
+  until the faction sides are normalized. GLA, China, and America base AIs were verified live
+  with the manual overlay; the separate fingerprint-gated OFS patcher is planned, not packaged.
+  The general patcher stays mod-agnostic.
 - **Other mods:** no certification. The engine is data-agnostic, but mod-specific AI, archive,
   or executable layouts can break assumptions. Test on a disposable copy.
+
+## Delivery channels
+
+The repository uses a two-tier delivery model: one general engine patcher, plus separate
+patchers for specific mod versions. A mod-specific fix is never merged into the general package.
+
+| Channel | Target | Contains | Download | Status |
+|---|---|---|---|---|
+| **General performance patcher** (`zh-patcher`) | Stock 1.04, ShockWave 1.201, compatible local mod data | Engine fixes, 33% ally-cost profile, patcher/mod overlay | [Download ZIP (21.6 MB)](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/download/v0.1.0-alpha.2/zh-patcher-0.1.0-alpha.2.zip) | Released `v0.1.0-alpha.2` |
+| **Mod-specific compatibility patcher** | One exact mod + version, verified by file fingerprints | Only the compatibility fixes for that mod | Not released | Planned; OFS Beta 02 first |
+| **Source tree / custom build** | Developers and testers | Opt-in switches, experiments, diagnostics | [Build from source](engine/README.md) | Not a separate download |
+| **External component** | Stock/ShockWave | `d3d8to9` wrapper | [Wrapper notes](docs/experiments/EXP-006-d3d8to9-wrapper.md) | Optional; not installed |
+
+The general patcher does not include mod-specific AI fixes, the 66% benchmark, or the visual
+trades. Those stay source-only or move to a mod-specific patcher.
+
+### Adding a mod-specific patcher
+
+A new patcher must:
+
+1. target one exact mod version and verify its file fingerprints before writing;
+2. keep its own journal, backup, and uninstall path;
+3. never modify `.big` archives — use a loose overlay or a versioned copy;
+4. leave unknown mods read-only or require explicit opt-in;
+5. be validated live on that mod version, not only on stock or ShockWave;
+6. be listed in the compatibility table and the delivery channels table.
+
+The current Operation Firestorm work is the template: the general alpha.2 engine installs, while
+the OFS AI side-normalization remains a manual overlay until its patcher is packaged.
 
 <!-- Legacy anchors kept for historical BOARD/log links. -->
 <a id="quick-start"></a>
 
-## Install the alpha
+## Install the general patcher
 
 1. Close Zero Hour and any mod launcher. Make a writable copy of your compatible Zero Hour
    installation.
-2. Extract the entire patcher ZIP into a separate folder. Open `Patcher.cmd`, select your game
-   copy, and choose **Install**.
+2. Extract the entire patcher ZIP ([download the
+   ZIP](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/download/v0.1.0-alpha.2/zh-patcher-0.1.0-alpha.2.zip))
+   into a separate folder. Open `Patcher.cmd`, select your game copy, and choose **Install**.
 3. Open `Generals.exe` from the patched copy and start a singleplayer skirmish.
 4. To restore the original files, close the game, open `Patcher.cmd`, select the same copy, and
    choose **Uninstall**.
 
-> **The package ships the 33% ally-cost profile, not the 66% benchmark.** At 33% the Last Stand
-> benchmark replay resolves around frame 8,400, before the heavy window. The 66% configuration
-> and visual-trade switches are source/playtest options. The package uses system Direct3D 8 and
-> does not install `d3d8to9`.
+> **The general patcher ships the 33% ally-cost profile, not the 66% benchmark.** At 33% the
+> Last Stand benchmark replay resolves around frame 8,400, before the heavy window. The 66%
+> configuration and visual-trade switches are source/playtest options. The general patcher uses
+> system Direct3D 8 and does not install `d3d8to9`.
 
 ## Patch catalog
 
-The catalog separates **packaged**, **source-only**, **mod-specific**, **test-only**, external,
-and **rejected** work. A row is labelled with the narrowest variant or build scope it was
-verified against.
+The catalog separates **general-patcher features** from **mod-specific fixes**, then splits the
+rest into source-only, test-only, external, and rejected work. A row is labelled with the
+narrowest variant or build scope it was verified against.
 
 > **Patch format.** [`current-engine.patch`](engine/patches/current-engine.patch) is the
 > cumulative source patch. The other files in `engine/patches/` are historical snapshots, not a
@@ -82,7 +119,7 @@ verified against.
 > when preparing the alpha package. See [patch layout](engine/patches/README.md) and
 > [ISSUE-0015](docs/issues/ISSUE-0015-engine-patch-series-not-reproducible.md).
 
-### In the alpha package
+### In the general performance patcher (alpha.2)
 
 | Patch | What it changes | Applies to | Evidence |
 |---|---|---|---|
@@ -96,8 +133,8 @@ verified against.
 
 ### In the source tree
 
-These changes are in the tracked source or require a source build. The patcher release notes
-describe only the rows above as package features.
+These changes are in the tracked source or require a source build. The general-patcher release
+notes describe only the rows above as package features.
 
 | Patch / switch | What it changes | Applies to | Availability | Evidence |
 |---|---|---|---|---|
@@ -112,21 +149,21 @@ describe only the rows above as package features.
 | **Deploy guard / group relax** (T-116/T-117) | `ZH_DEPLOY_GUARD_HOLD`, `ZH_DEPLOYED_AVOID`, `ZH_LONG_RANGE_VISION`, and `ZH_GROUP_START_RELAX`; experimental AI fixes, not packaged. | Source builds | Experimental | [Deploy/guard design](docs/research/2026-11-22-deploy-guard-long-range-vision.md) · [Group failures](docs/research/2026-11-21-last-stand-group-path-failures.md) |
 | **Optional LTCG build** (T-052) | Link-time code generation; −3.6% median on the 1,000-unit scene and −13.6% p95 in the 5-cycle stress run. | Source builds | Build option | [EXP-010](docs/experiments/EXP-010-ltcg-build.md) |
 
-### Mod-specific overlays
+### Mod-specific patchers and overlays
 
-| Overlay | What it changes | Applies to | Status |
-|---|---|---|---|
-| **OFS AI side normalization** (T-133/T-134) | Normalizes the base America/China/GLA build lists in `AIData.ini` and the base-structure side assignments in `SecretWeaponGeneral.ini`, `SocomGeneral.ini`, and `FortressGeneral.ini`, so the base AI build lists can build them. | Operation Firestorm Beta 02 only | Verified live for all three base AIs; not packaged |
-| **OFS guard scope** (T-135) | Chaos Cannon (`Nuke_ChinaVehicleInfernoCannon`) guard ring vs outer chase. The ring is an inner acquisition/return area, not a firing cap; the 120% upgrade ring refresh remains open. | Operation Firestorm Beta 02 only | Open; not a patch |
+| Fix / overlay | What it changes | Target | Delivery | Status |
+|---|---|---|---|---|
+| **OFS AI side normalization** (T-133/T-134) | Normalizes the base America/China/GLA build lists in `AIData.ini` and the base-structure side assignments in `SecretWeaponGeneral.ini`, `SocomGeneral.ini`, and `FortressGeneral.ini`, so the base AI build lists can build them. | Operation Firestorm Beta 02 only | Manual overlay now; OFS patcher planned | Verified live for all three base AIs; not packaged |
+| **OFS guard scope** (T-135) | Chaos Cannon (`Nuke_ChinaVehicleInfernoCannon`) guard ring vs outer chase. The ring is an inner acquisition/return area, not a firing cap; the 120% upgrade ring refresh remains open. | Operation Firestorm Beta 02 only | None; research only | Open; not a patch |
 
 The planned OFS patcher is fingerprint-gated by design; the current overlay is a manual,
 version-specific test fix and must not be applied to other OFS versions or other mods. The
 standalone OFS patcher is still in progress; its research notes and live replays are not part
-of the public alpha. The main patcher remains mod-agnostic.
+of the public alpha. The general patcher remains mod-agnostic.
 
 ### Test-only instrumentation
 
-These are not player-facing patches and are excluded from the package:
+These are not player-facing patches and are excluded from the general patcher:
 
 - `T-015` frame logger and benchmark harness (`ZH_PERF_LOG`, `ZH_MAP`, `ZH_STRESS`, `ZH_PERF_SPLIT`)
 - `T-036` ShockWave nuke/destruction stress (`ZH_NUKEFX`, `ZH_NUKEFX_INTERVAL`)
@@ -140,7 +177,7 @@ See [patch layout](engine/patches/README.md) and [benchmark tooling](tools/bench
 
 | Component | What it changes | Applies to | Status |
 |---|---|---|---|
-| [**d3d8to9 v1.16.0**](docs/experiments/EXP-006-d3d8to9-wrapper.md) | Routes native Direct3D 8 to Direct3D 9. On the test laptop it selected the GTX 1650 Ti instead of the Intel UHD: heavy 46.9 → 36.8 ms, draw 12.6 → 4.5 ms, exact reference replay. | Stock · ShockWave | Not installed by the patcher |
+| [**d3d8to9 v1.16.0**](docs/experiments/EXP-006-d3d8to9-wrapper.md) | Routes native Direct3D 8 to Direct3D 9. On the test laptop it selected the GTX 1650 Ti instead of the Intel UHD: heavy 46.9 → 36.8 ms, draw 12.6 → 4.5 ms, exact reference replay. | Stock · ShockWave | Not installed by the general patcher |
 
 ### Measured and rejected
 
@@ -266,7 +303,7 @@ compatibility is not certified.
 |---|---|
 | [`engine/patches/`](engine/patches/README.md) | Cumulative source patch and historical per-task snapshots. Not a stack. |
 | [`engine/rejected/`](engine/rejected/T-035/README.md) | Rejected prototypes kept for the record. |
-| [`patcher/`](patcher/README.md) | Reversible Windows installer and mod overlay. |
+| [`patcher/`](patcher/README.md) | General performance patcher and mod overlay; mod-specific patchers are separate (planned). |
 | [`docs/`](docs/INDEX.md) | Evidence, experiments, issues, decisions, and project state. |
 | [`tools/`](tools/) | Benchmarks, staging, patching, and analysis scripts. |
 | [`artifacts/`](artifacts/README.md) | Local, gitignored evidence. Not part of the repository. |
@@ -277,12 +314,14 @@ A catalog entry should state:
 
 1. the patch file and the exact engine revision it applies to;
 2. the game variant and version it was tested against;
-3. whether it changes simulation, rendering, input, or only tooling;
-4. the install/restore, replay, or benchmark evidence;
-5. whether it is packaged, source-only, experimental, or test-only.
+3. whether it belongs in the general patcher, a mod-specific patcher, source-only, or test-only;
+4. for a mod-specific patch, the exact mod version and file fingerprints;
+5. whether it changes simulation, rendering, input, or only tooling;
+6. the install/restore, replay, or benchmark evidence.
 
 Open an issue with the patch and evidence before adding a compatibility claim. Do not add a
-variant to the compatibility table without a test on that variant.
+variant to the compatibility table without a test on that variant, and do not put a
+mod-specific fix in the general patcher.
 
 ## Source, build, and verification
 
