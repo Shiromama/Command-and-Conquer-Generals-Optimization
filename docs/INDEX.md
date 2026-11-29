@@ -43,6 +43,7 @@
 | 31 | [`research/2026-11-25-worker-contract-extension.md`](research/2026-11-25-worker-contract-extension.md) | You are wiring `findClosestPath` to `workerGroundSearch`: required predicates, parity harness, gates and risks. |
 | 32 | [`research/2026-11-25-large-unit-count-rts-practice.md`](research/2026-11-25-large-unit-count-rts-practice.md) | You are asking how other RTS games keep hundreds/thousands of units affordable: group pathing, flow fields, hierarchies, static/dynamic separation, budgeted jobs. |
 | 33 | [`research/2026-11-25-last-stand-congestion-price.md`](research/2026-11-25-last-stand-congestion-price.md) | You need the T-112 above-30-FPS result, the ally-congestion trade, and its replay/CRC evidence. |
+| 34 | [`research/2026-11-27-ofs-ai-side-mismatch.md`](research/2026-11-27-ofs-ai-side-mismatch.md) | You need the Operation Firestorm Beta 02 base-AI defect, audit matrix, and separate compatibility patcher. |
 
 ## 2. Document catalog
 

@@ -78,3 +78,4 @@ What was decided, stated as a single clear sentence, then details.
 | [ADR-0020](ADR-0020-compatible-runtime-patcher-profile.md) | Compatible runtime profile for local mod data | Accepted | 2026-11-18 |
 | [ADR-0021](ADR-0021-engine-optimization-scope.md) | Focus the project on C++ engine optimization | Accepted | 2026-11-18 |
 | [ADR-0022](ADR-0022-prepared-mod-inputs.md) | Require prepared mod inputs in the alpha patcher | Accepted | 2026-11-18 |
+| [ADR-0028](ADR-0028-ofs-specific-ai-patcher.md) | Ship the OFS AI fix as a separate fingerprint-gated patcher | Accepted | 2026-11-27 |
