@@ -141,7 +141,7 @@ notes describe only the rows above as general-patcher features.
 | Fix / overlay | What it changes | Target | Delivery | Status |
 |---|---|---|---|---|
 | **OFS AI side normalization** (T-133/T-134) | Normalizes the base America/China/GLA build lists in `AIData.ini` and the base-structure side assignments in `SecretWeaponGeneral.ini`, `SocomGeneral.ini`, and `FortressGeneral.ini`, so the base AI build lists can build them. | Operation Firestorm Beta 02 only | [OFS patcher](ofs-patcher/README.md) | Verified live for all three base AIs; user playtest confirmed |
-| **OFS guard scope** (T-135) | Chaos Cannon (`Nuke_ChinaVehicleInfernoCannon`) guard ring vs outer chase. The ring is an inner acquisition/return area, not a firing cap; the 120% upgrade ring refresh remains open. | Operation Firestorm Beta 02 only | None; research only | Open; not a patch |
+
 
 The [OFS compatibility patcher](ofs-patcher/README.md) is a separate, fingerprint-gated tool.
 It generates corrected INIs from the user's own `!OFS_INI.big`, journals install and restore,
