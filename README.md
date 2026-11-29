@@ -12,11 +12,20 @@ movement, the rendering/GPU path, correctness and compatibility fixes, and a doc
 trail. The current general patcher is a singleplayer alpha; multiplayer, replays, existing saves,
 and untested mods remain uncertified.
 
-**Current general patcher:** `v0.1.0-alpha.2` · Windows · unsigned · system Direct3D 8.
+**Quick links:** [Patchers](#patchers) · [Install](#install) · [Benchmarks](docs/benchmarks.md) · [Patch catalog](docs/patch-catalog.md)
 
-[**Download alpha.2 (ZIP, 21.6 MB)**](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/download/v0.1.0-alpha.2/zh-patcher-0.1.0-alpha.2.zip)
-· [Release notes](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/tag/v0.1.0-alpha.2)
-· [Install](#install) · [Benchmarks](docs/benchmarks.md) · [Patch catalog](docs/patch-catalog.md)
+## Patchers
+
+| Patcher | Target | Download |
+|---|---|---|
+| **General performance patcher** (`v0.1.0-alpha.2`) | Stock Zero Hour 1.04 and ShockWave 1.201 | [ZIP (21.6 MB)](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/download/v0.1.0-alpha.2/zh-patcher-0.1.0-alpha.2.zip) · [Release notes](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/tag/v0.1.0-alpha.2) |
+| **OFS compatibility patcher** | Operation Firestorm Beta 02 only | [Source and usage](ofs-patcher/README.md) |
+| **Source / custom build** | Developers and testers | [Engine build](engine/README.md) · [Patcher guide](patcher/README.md) |
+
+The general patcher is a singleplayer alpha: Windows, unsigned, system Direct3D 8. It ships the
+**33% ally-cost profile**, not the 66% benchmark, and does not install `d3d8to9`. Variants and
+limits are in [Compatibility](docs/compatibility.md). The OFS patcher is a separate data-only tool
+and is not part of the general patcher.
 
 <a id="quick-start"></a>
 
@@ -24,16 +33,11 @@ and untested mods remain uncertified.
 
 1. Close Zero Hour and any mod launcher. Make a writable copy of your compatible Zero Hour
    installation.
-2. Extract the patcher ZIP
-   ([download](https://github.com/Shiromama/Command-and-Conquer-Generals-Optimization/releases/download/v0.1.0-alpha.2/zh-patcher-0.1.0-alpha.2.zip))
-   into a separate folder. Open `Patcher.cmd`, select your game copy, and choose **Install**.
+2. Download the general patcher ZIP from [Patchers](#patchers), extract it into a separate folder,
+   open `Patcher.cmd`, select your game copy, and choose **Install**.
 3. Open `Generals.exe` from the patched copy and start a singleplayer skirmish.
 4. To restore the original files, close the game, open `Patcher.cmd`, select the same copy, and
    choose **Uninstall**.
-
-> The general patcher ships the **33% ally-cost profile**, not the 66% benchmark. It uses system
-> Direct3D 8 and does not install `d3d8to9`. See [Compatibility](docs/compatibility.md) for
-> variants, delivery channels, and limits.
 
 ## Compatibility at a glance
 
@@ -52,7 +56,7 @@ it is not a gameplay, multiplayer, or replay certification.
 ## Operation Firestorm Beta 02
 
 OFS Beta 02 reassigns the base-faction structure sides, which stalls the base AIs. The separate
-[OFS compatibility patcher](ofs-patcher/README.md) generates corrected loose INIs from the user's
+OFS compatibility patcher in [Patchers](#patchers) generates corrected loose INIs from the user's
 own `!OFS_INI.big`, journals install and restore, and refuses other versions. All three base AIs
 were verified live; the user playtest confirmed the fix. It is not part of the general patcher,
 and no OFS game data or replays are redistributed.
