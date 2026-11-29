@@ -74,20 +74,6 @@ patchers for specific mod versions. A mod-specific fix is never merged into the 
 The general patcher does not include mod-specific AI fixes, the 66% benchmark, or the visual
 trades. Those stay source-only or move to a mod-specific patcher.
 
-### Adding a mod-specific patcher
-
-A new patcher must:
-
-1. target one exact mod version and verify its file fingerprints before writing;
-2. keep its own journal, backup, and uninstall path;
-3. never modify `.big` archives — use a loose overlay or a versioned copy;
-4. leave unknown mods read-only or require explicit opt-in;
-5. be validated live on that mod version, not only on stock or ShockWave;
-6. be listed in the compatibility table and the delivery channels table.
-
-The current Operation Firestorm work is the template: the general alpha.2 engine installs, while
-the OFS AI side-normalization remains a manual overlay until its patcher is packaged.
-
 <!-- Legacy anchors kept for historical BOARD/log links. -->
 <a id="quick-start"></a>
 
