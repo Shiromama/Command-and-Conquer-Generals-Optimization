@@ -10,7 +10,7 @@ This repository is a curated catalog of patches for the Zero Hour engine, based 
 EA's released engine source. Each entry records what the patch changes, the game variant it was
 verified against, which delivery channel it belongs to, and where the evidence lives. The
 catalog is deliberately conservative: a patch tested only on stock data is not labelled
-mod-compatible, and a source experiment is not labelled a package feature.
+mod-compatible, and a source experiment is not labelled a general-patcher feature.
 
 The current general patcher is a **singleplayer alpha**. Multiplayer, replays, existing saves,
 and community mods other than ShockWave remain uncertified.
@@ -49,8 +49,8 @@ verified, but no usable package exists. **Untested** = no compatibility claim.
 - **Stock 1.04:** 1,914 files restored in the install/uninstall round trip; a native 1920×1080
   startup smoke passed. [Pre-release verification](docs/log.md#2026-11-18---t-102-publish-the-windows-singleplayer-pre-release)
 - **ShockWave 1.201:** 288 files restored, and a native 1920×1080 startup smoke passed.
-  `Generals.exe` and `game.dat` match stock 1.04 because ShockWave is data-only; the patcher
-  materializes its known `.gib` archives as `.big`.
+  `Generals.exe` and `game.dat` match stock 1.04 because ShockWave is data-only; the general
+  patcher materializes its known `.gib` archives as `.big`.
   [ShockWave inventory](docs/game-inventory-shockwave.md)
 - **Operation Firestorm Beta 02:** the general alpha.2 engine installs, but the base AI stalls
   until the faction sides are normalized. GLA, China, and America base AIs were verified live
@@ -62,7 +62,7 @@ verified, but no usable package exists. **Untested** = no compatibility claim.
 ## Delivery channels
 
 The repository uses a two-tier delivery model: one general engine patcher, plus separate
-patchers for specific mod versions. A mod-specific fix is never merged into the general package.
+patchers for specific mod versions. A mod-specific fix is never merged into the general patcher.
 
 | Channel | Target | Contains | Download | Status |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ narrowest variant or build scope it was verified against.
 > **Patch format.** [`current-engine.patch`](engine/patches/current-engine.patch) is the
 > cumulative source patch. The other files in `engine/patches/` are historical snapshots, not a
 > stack: they overlap and do not apply as a chain. `T-130-ally-cost-33.patch` is applied only
-> when preparing the alpha package. See [patch layout](engine/patches/README.md) and
+> when preparing the alpha general-patcher package. See [patch layout](engine/patches/README.md) and
 > [ISSUE-0015](docs/issues/ISSUE-0015-engine-patch-series-not-reproducible.md).
 
 ### In the general performance patcher (alpha.2)
@@ -134,7 +134,7 @@ narrowest variant or build scope it was verified against.
 ### In the source tree
 
 These changes are in the tracked source or require a source build. The general-patcher release
-notes describe only the rows above as package features.
+notes describe only the rows above as general-patcher features.
 
 | Patch / switch | What it changes | Applies to | Availability | Evidence |
 |---|---|---|---|---|
@@ -228,8 +228,8 @@ sessions, so small deltas are noise. The 29.0 ms run was 2.3% faster-calibrated 
 [Hardware](docs/environment.md#5-host-hardware-target-machine)
 
 The **downloadable alpha ships the 33% profile**, not the 66% benchmark row above. At 33% the
-benchmark replay resolves around frame 8,400, before the heavy window, so the package does not
-claim the 29.0 ms / 34.5 FPS result. The 66% value and the visual trades remain source/playtest
+benchmark replay resolves around frame 8,400, before the heavy window, so the general patcher
+does not claim the 29.0 ms / 34.5 FPS result. The 66% value and the visual trades remain source/playtest
 configurations.
 
 ### What moved the needle
@@ -237,7 +237,7 @@ configurations.
 - **Route the game to the discrete GPU.** [VERIFIED] Native Direct3D 8 exposes only the Intel
   UHD adapter on this hybrid laptop. The optional `d3d8to9` v1.16.0 wrapper routes the same
   build to the GTX 1650 Ti: heavy 46.9 → 36.8 ms, draw 12.6 → 4.5 ms, exact reference replay.
-  The wrapper is not installed by the patcher.
+  The wrapper is not installed by the general patcher.
   [GPU path](docs/experiments/EXP-006-d3d8to9-wrapper.md)
 - **Charge less for ally congestion.** [VERIFIED] `ZH_ALLY_COST_PCT=66` cuts pathfinding from
   14.7 to 9.7 ms/frame and heavy from 36.8 to 30.1 ms, deterministically. It changes group
@@ -289,9 +289,8 @@ frames). It is a deliberate worst case, not an average frame rate.
 **Disclaimer.** Command & Conquer, Generals, Zero Hour, ShockWave, Operation Firestorm, and the
 Last Stand map are the property of their respective owners. This is an unofficial fan project
 and is not affiliated with or endorsed by EA, SWR Productions, the Operation Firestorm authors,
-or the map author. The repository
-and patcher package do not include the mods, map, replay, or extracted game assets; obtain them
-from their authors and follow their terms. The benchmark numbers are specific to ShockWave
+or the map author. The repository and patcher packages do not include the mods, map, replay, or
+extracted game assets; obtain them from their authors and follow their terms. The benchmark numbers are specific to ShockWave
 1.201, Zero Hour 1.04, this map/replay, and the stated settings; other versions, maps, and
 hardware will differ. The replay was recorded on a patched engine and standard playback still
 diverges in places ([ISSUE-0108](docs/issues/ISSUE-0108-last-stand-replay-sync.md)); mod
