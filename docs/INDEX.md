@@ -45,6 +45,15 @@
 | 33 | [`research/2026-11-25-last-stand-congestion-price.md`](research/2026-11-25-last-stand-congestion-price.md) | You need the T-112 above-30-FPS result, the ally-congestion trade, and its replay/CRC evidence. |
 | 34 | [`research/2026-11-27-ofs-ai-side-mismatch.md`](research/2026-11-27-ofs-ai-side-mismatch.md) | You need the Operation Firestorm Beta 02 base-AI defect, audit matrix, and separate compatibility patcher. |
 
+## README reference pages
+
+| Page | Use it when |
+|---|---|
+| [compatibility.md](compatibility.md) | You need variant status, delivery channels, or the exact patcher scope. |
+| [benchmarks.md](benchmarks.md) | You need the Last Stand numbers, GPU/visual trades, or fixture attribution. |
+| [patch-catalog.md](patch-catalog.md) | You need the full patch list, delivery class, or rejected work. |
+| [contributing.md](contributing.md) | You need the repository map, contribution rules, build/verification, or licenses. |
+
 ## 2. Document catalog
 
 | Document | Kind | Maintained by | Update trigger |
